@@ -10,7 +10,7 @@ const todoRoutes = require('./routes/todo.routes');
 const userRoutes = require('./routes/user.routes');
 
 const app = express()
-// const allowCors = ["http://192.168.0.105:3000","http://localhost:3000"]
+
 app.use(cors(
     {
         origin: "http://localhost:3000",

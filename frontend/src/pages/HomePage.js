@@ -22,7 +22,6 @@ const HomePage = () => {
             setLoading(true);
             setError(null);
             const result = await axios.post("http://localhost:5000/api/todo/create", { text: trimmed }, { withCredentials: true });
-            // const result = await axios.post("http://192.168.0.105:5000/api/todo/create", { text: trimmed }, { withCredentials: true });
             if (!result) {
                 setError('Unable to add todo');
                 return;
@@ -41,12 +40,10 @@ const HomePage = () => {
             setLoading(true);
             setError(null);
             const res = await axios.get("http://localhost:5000/api/todo/fetch", { withCredentials: true });
-            // const res = await axios.get("http://192.168.0.105:5000/api/todo/fetch", { withCredentials: true });
             if (!res || !res.data) {
                 setError('Unable to fetch todos');
                 setTodo([]);
             } else {
-                // keep original backend ids in keys, but display sequential numbering (1..N)
                 setTodo(res.data.todos || []);
             }
         } catch (err) {
@@ -64,8 +61,6 @@ const HomePage = () => {
 
     const handleToDoDelete = async (id) => {
         const res = await axios.delete(`http://localhost:5000/api/todo/delete/${id}`, { withCredentials: true });
-
-        //  const res = await axios.delete(`http://192.168.0.105:5000/api/todo/delete/${id}`, { withCredentials: true });
         if (!res || !res.data) {
             setError('Unable to fetch todos');
         } else {
@@ -93,10 +88,6 @@ const HomePage = () => {
                 { text: trimmed }, 
                 { withCredentials: true }
             );
-            // const result = await axios.put(`http://192.168.0.105:5000/api/todo/update/${id}`, 
-            //     { text: trimmed }, 
-            //     { withCredentials: true }
-            // );
             if (!result) {
                 setError('Unable to update todo');
                 return;

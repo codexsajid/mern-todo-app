@@ -27,12 +27,8 @@ const LoginPage = () => {
             const response = await axios.post('http://localhost:5000/api/auth/signup', formData, {
                 withCredentials: true
             });
-            // const response = await axios.post('http://192.168.0.105:5000/api/auth/login', formData, {
-            //     withCredentials: true
-            // });
             console.log('Account Created successful:', response.data);
             navigate("/dashboard")
-            // Add your login success logic here (e.g., redirect or set auth state)
         } catch (err) {
             console.error('SignUp error:', err);
             setError(err.response?.data?.message || 'SignUp failed. Please try again.');
@@ -87,7 +83,7 @@ const LoginPage = () => {
                 </form>
                 <SwitchText>
                     Already have an account?{' '}
-                    <span className="switch-link" onClick={() => navigate('/')}>Login</span>
+                    <span className="switch-link" onClick={() => navigate('/login')}>Login</span>
                 </SwitchText>
             </SignUpCard>
         </SignUpContainer>

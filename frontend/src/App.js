@@ -1,4 +1,3 @@
-
 import './App.css';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
@@ -9,9 +8,10 @@ function App() {
   return (
     <div className="App">
       <Routes>
-        <Route path='/' element={<LoginPage/>}/>
-        <Route path='/dashboard' element={<HomePage/>}/>
-        <Route path='/signup' element={<SignUpPage/>}/>
+        <Route path='/' element={<LoginPage />} />
+        <Route path='/login' element={<LoginPage />} />
+        <Route path='/dashboard' element={<HomePage />} />
+        <Route path='/signup' element={<SignUpPage />} />
       </Routes>
     </div>
   );
